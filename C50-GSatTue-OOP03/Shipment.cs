@@ -98,7 +98,7 @@ namespace C50_GSatTue_OOP03
         }
         public void UpdateDeliveryFee(decimal newFee)
         {
-            if (newFee > 0) DeliveryFee = newFee;
+            if (newFee > 0) _DeliveryFee = newFee;
         }
         public virtual void PrintShipment()
         {
