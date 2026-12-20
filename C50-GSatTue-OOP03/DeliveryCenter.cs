@@ -54,7 +54,7 @@ namespace C50_GSatTue_OOP03
         {
             for (int i = 0; i < size; i++)
             {
-                if (shipments[i]._TrackingCode == TrackingCode)
+                if (string.Equals( shipments[i]._TrackingCode , TrackingCode ,StringComparison.OrdinalIgnoreCase))
                 {
                     shipments[i] = null;
                     return true;
