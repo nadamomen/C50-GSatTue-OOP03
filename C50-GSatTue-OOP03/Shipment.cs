@@ -7,20 +7,21 @@ namespace C50_GSatTue_OOP03
     internal class Shipment
     {
         string TrackingCode;
-        string Description;
-        double Weight;
-        decimal DeliveryFee;
+        string Description = "Unknown";
+        double Weight = 1;
+        decimal DeliveryFee = 50;
         public DeliveryAddress Destination { get; set; }
-        DeliveryAddress Address { get; set;}
+
         public string _TrackingCode
         {
+           
             get
             {
                 return TrackingCode;
             }
             private set
             {
-                if (!(string.IsNullOrWhiteSpace(value) || string.IsNullOrEmpty(value)))
+                if (!string.IsNullOrWhiteSpace(value))
                 {
                     TrackingCode = value;
                 }
@@ -35,7 +36,7 @@ namespace C50_GSatTue_OOP03
             }
             set
             {
-                if (!(string.IsNullOrWhiteSpace(value) || string.IsNullOrEmpty(value)))
+                if (!string.IsNullOrWhiteSpace(value))
                 {
                     Description = value;
                 }
@@ -84,9 +85,7 @@ namespace C50_GSatTue_OOP03
         public Shipment(string trackingCode)
         {
             _TrackingCode = trackingCode;
-            _Description = "Unknown";
-            _Weight = 1;
-            _DeliveryFee = 50;
+
             Destination = new DeliveryAddress();
         }
         public Shipment(string trackingCode, string description, double weight, decimal deliveryFee, DeliveryAddress destination)
